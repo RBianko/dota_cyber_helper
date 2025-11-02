@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css?family=Source+Code+Pro');
+
+#body {
+    background-color: #ccc;
+    color: #000;
+}
+
+.json {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 14px;
+
+    &> {
+        .json__item {
+            display: block;
+        }
+    }
+}
+
+.json__item {
+    display: none;
+    margin-top: 10px;
+    padding-left: 20px;
+    user-select: none;
+}
+
+.json__item--collapsible {
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+
+    &::before {
+        content: '+';
+        position: absolute;
+        left: 5px;
+    }
+
+    &::after {
+        background-color: lightgrey;
+        content: '';
+        height: 100%;
+        left: 9px;
+        position: absolute;
+        top: 26px;
+        width: 1px;
+    }
+
+    &:hover {
+
+        &>.json__key,
+        &>.json__value {
+            text-decoration: underline;
+        }
+    }
+}
+
+.json__toggle {
+    display: none;
+
+    &:checked~.json__item {
+        display: block;
+    }
+}
+
+.json__key {
+    color: lightgrey;
+    display: inline;
+
+    &::after {
+        content: ': ';
+    }
+}
+
+.json__value {
+    display: inline;
+}
+
+.json__value--string {
+    color: #D5F5E3;
+}
+
+.json__value--number {
+    color: lightblue;
+}
+
+.json__value--boolean {
+    color: #AED6F1;
+}

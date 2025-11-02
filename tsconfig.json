@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "module": "commonjs",
+    "outDir": "./dist",
+    "moduleResolution": "node",
+    "removeComments": true,
+    "rootDir": "./src",
+  },
+  "exclude": [
+    "node_modules",
+    "./dist"
+  ]
+}
